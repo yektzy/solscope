@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolScope — Solana Token Due-Diligence Agent</title>
+<meta name="description" content="Solana token due-diligence agent powered by the CoinGecko API, GeckoTerminal and Solana RPC. Every figure links to its source.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◎</span>
+    <div>
+      <h1>SolScope</h1>
+      <p class="muted small" data-i18n="tagline">Solana token due-diligence agent — every figure links to its source.</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="modeBadge" class="mode-badge">Mode A · keyless</span>
+    <button id="walletBtn" class="btn ghost" type="button">Connect Phantom</button>
+    <button id="langToggle" class="btn ghost" type="button" title="English / Bahasa Indonesia">ID</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="modeNote" class="muted small mode-note"></p>
+
+  <section class="panel hero">
+    <label class="field-label" for="tokenInput">Solana token</label>
+    <div class="input-row">
+      <input id="tokenInput" type="text" autocomplete="off" spellcheck="false"
+        data-i18n-ph="placeholder" placeholder="Paste a Solana token address or ticker (e.g. SOL, BONK)…">
+      <button id="analyzeBtn" class="btn primary" type="button" data-i18n="analyze">Analyze</button>
+    </div>
+    <p class="examples"><span data-i18n="examples">Try:</span>
+      <button class="chip" type="button" data-example="So11111111111111111111111111111111111111112">SOL</button>
+      <button class="chip" type="button" data-example="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+    </p>
+    <div id="errorBox" class="error" hidden></div>
+  </section>
+
+  <section id="stepsPanel" class="panel" hidden>
+    <h2 data-i18n="steps">Agent pipeline</h2>
+    <ol id="stepsList" class="steps"></ol>
+  </section>
+
+  <div id="result"></div>
+
+  <div class="watch-row">
+    <button id="watchBtn" class="btn" type="button" hidden data-i18n="watch_add">＋ Watch this token</button>
+    <span id="watchMsg" class="muted small"></span>
+  </div>
+
+  <section class="panel" id="watchlistPanel">
+    <h2 data-i18n="watchlist">Watchlist</h2>
+    <div id="watchlistItems"></div>
+    <button id="briefBtn" class="btn" type="button" disabled data-i18n="daily_brief">Run daily brief</button>
+    <div id="briefResult" class="brief" hidden></div>
+  </section>
+
+  <section class="panel" id="trendingPanel">
+    <h2><span data-i18n="trending">Trending on CoinGecko</span> <span class="attr">Data by CoinGecko API</span></h2>
+    <div id="trendingList" class="trend-list"></div>
+  </section>
+
+  <details class="panel settings">
+    <summary>⚙️ CoinGecko API key (optional — Mode B)</summary>
+    <label class="field-label" for="apiKeyInput" data-i18n="key_label">CoinGecko Pro API key (optional, stored in this browser only)</label>
+    <div class="input-row">
+      <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="CG-…">
+      <button id="saveKeyBtn" class="btn" type="button" data-i18n="key_save">Save key</button>
+      <button id="clearKeyBtn" class="btn ghost" type="button" data-i18n="key_clear">Remove</button>
+    </div>
+    <p class="muted small"><span data-i18n="key_hint">Get a key at coingecko.com/en/api — never commit it anywhere.</span> <span id="keyMsg" class="muted small"></span></p>
+    <p class="muted small">Mode B unlocks CoinGecko Pro onchain endpoints: token price, token info (holder count + top-10 distribution), top holders, pools, OHLCV. The key is sent only to <code>pro-api.coingecko.com</code> and never leaves this browser otherwise.</p>
+  </details>
+</main>
+
+<footer class="wrap foot">
+  <p class="muted small">SolScope — built for the CoinGecko Long Tail hackathon, AI Agents track. Data by CoinGecko API · GeckoTerminal (CoinGecko onchain) · Solana RPC. Not financial advice.</p>
+  <p class="muted small">Sources: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · <a href="https://www.geckoterminal.com/" target="_blank" rel="noopener">GeckoTerminal</a> · <a href="https://solscan.io/" target="_blank" rel="noopener">Solscan</a></p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
