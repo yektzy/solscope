@@ -5,6 +5,14 @@
 > then writes a short memo in which **every figure links to its source**.
 > No server, no build step, no API key required.
 
+Live demo: https://yektzy.github.io/solscope/
+
+## Screenshots
+
+![SOL memo — price action, liquidity, holder concentration, security flags](screenshots/solscope-sol.png)
+
+![BONK memo (Indonesian UI) — same memo, ID language toggle](screenshots/solscope-bonk.png)
+
 ## Run it
 
 ```bash
